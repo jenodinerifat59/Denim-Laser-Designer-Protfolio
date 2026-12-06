@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Shahidar — Denim Laser Portfolio
+   Tailwind CSS v4 theme tokens (no tailwind.config.js needed)
+   ============================================================ */
+
+@theme {
+  /* Fonts */
+  --font-heading: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Brand colours */
+  --color-denim: #246b9e;
+  --color-denim-dark: #1a547d;
+  --color-denim-deep: #143f5e;
+  --color-sky: #58a6dc;
+  --color-sky-soft: #e3f1fa;
+  --color-navy: #102b46;
+  --color-navy-soft: #1b3a58;
+  --color-mist: #f3f8fc;
+  --color-stitch: #c3dcee;
+
+  /* Soft, premium shadows */
+  --shadow-soft: 0 12px 32px -18px rgb(16 43 70 / 0.28);
+  --shadow-lift: 0 28px 55px -26px rgb(16 43 70 / 0.45);
+  --shadow-glow: 0 0 26px 0 rgb(88 166 220 / 0.4);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white font-body text-navy antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-sky);
+    color: #fff;
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-mist);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b9d4e8;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-sky);
+  }
+}
+
+/* ------------------------------------------------------------
+   Subtle woven-denim texture (pure CSS, no image files)
+   ------------------------------------------------------------ */
+.denim-texture {
+  background-color: var(--color-mist);
+  background-image:
+    radial-gradient(rgb(36 107 158 / 0.07) 0.5px, transparent 0.7px),
+    repeating-linear-gradient(
+      45deg,
+      rgb(36 107 158 / 0.05) 0,
+      rgb(36 107 158 / 0.05) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgb(36 107 158 / 0.04) 0,
+      rgb(36 107 158 / 0.04) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  background-size: 5px 5px, 100% 100%, 100% 100%;
+}
+
+.denim-texture-dark {
+  background-color: var(--color-navy);
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.06) 0.5px, transparent 0.7px),
+    repeating-linear-gradient(
+      45deg,
+      rgb(255 255 255 / 0.035) 0,
+      rgb(255 255 255 / 0.035) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgb(255 255 255 / 0.025) 0,
+      rgb(255 255 255 / 0.025) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  background-size: 6px 6px, 100% 100%, 100% 100%;
+}
+
+/* ------------------------------------------------------------
+   Contrast-stitch accents
+   ------------------------------------------------------------ */
+.stitch-divider {
+  position: relative;
+  width: 5.5rem;
+  height: 0;
+  border-top: 2px dashed var(--color-sky);
+}
+
+.stitch-divider::before,
+.stitch-divider::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #ffffff, #a9c6da 40%, #4d7b9b);
+  box-shadow: 0 0 0 1px rgb(16 43 70 / 0.1);
+}
+
+.stitch-divider::before {
+  left: -3px;
+}
+
+.stitch-divider::after {
+  right: -3px;
+}
+
+/* Small metal rivet dot */
+.rivet-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #a9c6da 40%, #4d7b9b 100%);
+  box-shadow:
+    0 0 0 1px rgb(16 43 70 / 0.12),
+    inset 0 1px 1px rgb(255 255 255 / 0.85);
+  flex: none;
+}
+
+/* ------------------------------------------------------------
+   Hero gradients + laser beam
+   ------------------------------------------------------------ */
+.hero-glow {
+  background:
+    radial-gradient(60% 60% at 70% 30%, rgb(88 166 220 / 0.22) 0%, transparent 70%),
+    radial-gradient(50% 50% at 20% 80%, rgb(36 107 158 / 0.1) 0%, transparent 70%);
+}
+
+.laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(88 166 220 / 0.2) 12%,
+    #58a6dc 50%,
+    rgb(88 166 220 / 0.2) 88%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 8px 1px rgb(88 166 220 / 0.85),
+    0 0 24px 5px rgb(36 107 158 / 0.35);
+  animation: laser-sweep 7s ease-in-out infinite;
+}
+
+@keyframes laser-sweep {
+  0% {
+    top: 8%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 92%;
+    opacity: 0;
+  }
+}
+
+/* Gentle hero float */
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Slow pulse ring for the WhatsApp button */
+.animate-pulse-ring {
+  animation: pulse-ring 3s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   Reduced motion: switch everything off gently
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .laser-beam {
+    animation: none;
+    top: 50%;
+    opacity: 0.55;
+  }
+
+  .animate-float-soft,
+  .animate-pulse-ring {
+    animation: none;
+  }
+}
